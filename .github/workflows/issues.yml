@@ -1,11 +1,16 @@
-name: issues
-on: issues
+name: Issues deploy
+
+on:
+  issues:
+    types: [opened, edited, closed]
+
 jobs:
   issue:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get Code
         uses: actions/checkout@v4
+
       - name: Issues opened
-      - run: echo "${{ github.event}}"
-    types: [opened, edited, closed]
+        run: echo "${{ toJson(github.event) }}"
