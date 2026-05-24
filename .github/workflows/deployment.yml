@@ -1,0 +1,13 @@
+name: Lint workflow
+on: push
+jobs:
+  deployment:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v4
+      - name: install dependencies
+      - run: run ci
+      - name: run lint
+        run: npm run lint
