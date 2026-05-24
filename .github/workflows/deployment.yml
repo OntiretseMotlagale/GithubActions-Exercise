@@ -1,12 +1,17 @@
 name: deployment
+
 on: push
+
 jobs:
   deployment:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get Code
         uses: actions/checkout@v4
-      - name: install dependencies
-      - run: run ci
-      - name: run lint
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
         run: npm run lint
