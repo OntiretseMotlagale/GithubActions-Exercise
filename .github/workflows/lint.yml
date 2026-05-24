@@ -2,7 +2,6 @@ name: lint
 on: push
 jobs:
   lint:
-    needs: deployment
     runs-on: ubuntu-latest
     steps:
       - name: Get Code
